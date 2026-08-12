@@ -1,0 +1,159 @@
+{
+  "strategy": "source_analyzed_functional_tests",
+  "planning": {
+    "mode": "deterministic_profile_plus_llm",
+    "llmEnhanced": true,
+    "schemaVersion": "functional-test-plan.v3",
+    "endpointsDetected": 0,
+    "uiRoutesDetected": 1,
+    "pagesAnalyzed": 2,
+    "message": "Generated from deep source analysis: 0 API endpoint(s), 1 UI route(s), 2 page(s) analyzed for forms/fields/headings. Tests use actual form field names, page titles, and business flows.",
+    "llmProvider": "groq",
+    "llmAddedTests": 22,
+    "llmMessage": "LLM supplied valid structured functional tests that were merged into stable templates."
+  },
+  "tests": [
+    {
+      "name": "Navigate to /index.jsp and verify page content renders correctly",
+      "tool": "PLAYWRIGHT",
+      "type": "ui",
+      "route": "/index.jsp",
+      "source_file": "index.jsp",
+      "page_type": "jsp",
+      "actions": [
+        {
+          "type": "navigate",
+          "url": "/index.jsp"
+        }
+      ]
+    },
+    {
+      "name": "Page /index.jsp renders without errors",
+      "tool": "PLAYWRIGHT",
+      "type": "ui",
+      "route": "/index.jsp",
+      "source_file": "index.jsp",
+      "page_type": "jsp",
+      "actions": [
+        {
+          "type": "navigate",
+          "url": "/index.jsp"
+        },
+        {
+          "type": "assert_not_visible",
+          "text": "Internal Server Error"
+        },
+        {
+          "type": "assert_not_visible",
+          "text": "NullPointerException"
+        },
+        {
+          "type": "assert_visible",
+          "locator": "body"
+        }
+      ]
+    },
+    {
+      "name": "Navigate to /index.jsp and verify page content renders correctly",
+      "tool": "SELENIUM",
+      "type": "legacy-ui",
+      "route": "/index.jsp",
+      "source_file": "index.jsp",
+      "page_type": "jsp",
+      "actions": [
+        {
+          "type": "navigate",
+          "url": "/index.jsp"
+        }
+      ]
+    },
+    {
+      "name": "Page /index.jsp renders without errors",
+      "tool": "SELENIUM",
+      "type": "legacy-ui",
+      "route": "/index.jsp",
+      "source_file": "index.jsp",
+      "page_type": "jsp",
+      "actions": [
+        {
+          "type": "navigate",
+          "url": "/index.jsp"
+        },
+        {
+          "type": "assert_not_visible",
+          "text": "Internal Server Error"
+        },
+        {
+          "type": "assert_not_visible",
+          "text": "NullPointerException"
+        },
+        {
+          "type": "assert_visible",
+          "locator": "body"
+        }
+      ]
+    },
+    {
+      "name": "Submit product form with valid data",
+      "tool": "PLAYWRIGHT",
+      "type": "ui",
+      "route": "/products",
+      "actions": [
+        {
+          "type": "navigate",
+          "url": "/products"
+        },
+        {
+          "type": "fill",
+          "locator": "[name=name]",
+          "value": "Test Product"
+        },
+        {
+          "type": "fill",
+          "locator": "[name=description]",
+          "value": "Test product description"
+        },
+        {
+          "type": "fill",
+          "locator": "[name=price]",
+          "value": "10.99"
+        },
+        {
+          "type": "click",
+          "locator": "button[type=submit]"
+        }
+      ]
+    },
+    {
+      "name": "Submit product form with valid data",
+      "tool": "SELENIUM",
+      "type": "legacy-ui",
+      "route": "/products",
+      "actions": [
+        {
+          "type": "navigate",
+          "url": "/products"
+        },
+        {
+          "type": "fill",
+          "locator": "[name=name]",
+          "value": "Test Product"
+        },
+        {
+          "type": "fill",
+          "locator": "[name=description]",
+          "value": "Test product description"
+        },
+        {
+          "type": "fill",
+          "locator": "[name=price]",
+          "value": "10.99"
+        },
+        {
+          "type": "click",
+          "locator": "button[type=submit]"
+        }
+      ]
+    }
+  ]
+}
